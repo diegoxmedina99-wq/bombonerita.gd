@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌍​Bombonerita</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      font-family: Arial, sans-serif;
+    }
+    .login-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 250px;
+    }
+    .password-field {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .password-field button {
+      position: absolute;
+      right: 5px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Bombonerita</h1>
+  <div class="login-box">
+    <input id="usuario" type="text" placeholder="Usuario" required>
+    <div class="password-field">
+      <input id="contrasena" type="password" placeholder="Contraseña" required>
+      <button id="togglePass" type="button">👁️</button>
+    </div>
+    <button id="entrar">Entrar</button>
+    <p id="error" style="color:red; display:none;">Usuario o contraseña incorrectos</p>
+  </div>
+
+  <script>
+    // Usuarios válidos
+    const usuarios = [
+      { user: 'Roman', pass: 'bombonerita1' },
+      { user: 'Diego', pass: 'bombonerita1' }
+    ];
+
+    const boton = document.getElementById('entrar');
+    const userInput = document.getElementById('usuario');
+    const passInput = document.getElementById('contrasena');
+    const errorEl = document.getElementById('error');
+    const toggle = document.getElementById('togglePass');
+
+    // Función para validar e ingresar
+    function intentarEntrar() {
+      const u = userInput.value.trim();
+      const p = passInput.value.trim();
+      const encontrado = usuarios.some(x => x.user === u && x.pass === p);
+      if (encontrado) {
+        localStorage.setItem("logueado", "true"); // Guarda el inicio
+        window.location.href = "./meses/index.html"; // Redirige
+      } else {
+        errorEl.style.display = "block";
+      }
+    }
+
+    // Click en botón
+    boton.onclick = intentarEntrar;
+
+    // Presionar Enter
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") intentarEntrar();
+    });
+
+    // Mostrar / ocultar contraseña
+    toggle.onclick = () => {
+      if (passInput.type === "password") {
+        passInput.type = "text";
+        toggle.textContent = "🙈";
+      } else {
+        passInput.type = "password";
+        toggle.textContent = "👁️";
+      }
+    };
+  </script>
+
+
+</body>
+</html>

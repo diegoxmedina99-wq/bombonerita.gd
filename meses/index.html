@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seleccionar Mes</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <h1>Selecciona un mes</h1>
+    <div class="top-actions" style="margin-bottom:12px;">
+        <button id="cerrar-sesion" class="mes">Cerrar Sesión</button>
+    </div>
+    <div class="meses">
+        <button class="mes" data-link="../mes/Enero/index.html">Enero</button>
+        <button class="mes" data-link="../mes/Febrero/index.html">Febrero</button>
+        <button class="mes" data-link="../mes/Marzo/index.html">Marzo</button>
+        <button class="mes" data-link="../mes/abril/index.html">Abril</button>
+        <button class="mes" data-link="../mes/Mayo/index.html">Mayo</button>
+        <button class="mes" data-link="../mes/Junio/index.html">Junio</button>
+        <button class="mes" data-link="../mes/julio/index.html">Julio</button>
+        <button class="mes" data-link="../mes/Agosto/index.html">Agosto</button>
+        <button class="mes" data-link="../mes/Septiembre/index.html">Septiembre</button>
+        <button class="mes" data-link="../mes/octubre/index.html">Octubre</button>
+        <button class="mes" data-link="../mes/Noviembre/index.html">Noviembre</button>
+        <button class="mes" data-link="../mes/diciembre/index.html">Diciembre</button>
+    </div>
+    <script>
+        const estaLogueado = localStorage.getItem("logueado") === "true";
+        const enLogin = window.location.pathname.includes("Inicio_de_seccion");
+
+        if (!estaLogueado && !enLogin) {
+            window.location.href = "../index.html";
+        }
+
+        // ✅ BOTONES DE NAVEGACIÓN
+        const botones = document.querySelectorAll(".mes");
+
+        botones.forEach(boton => {
+            boton.addEventListener("click", () => {
+                const destino = boton.getAttribute("data-link");
+                if (destino) {
+                    window.location.href = destino;
+                }
+            });
+        });
+        const btnCerrar = document.getElementById("cerrar-sesion");
+        if (btnCerrar) {
+            btnCerrar.addEventListener("click", () => {
+                localStorage.removeItem("logueado"); // o localStorage.setItem("logueado","false");
+                // Cambia la ruta según donde esté tu carpeta de login:
+                window.location.href = "../index.html";
+            }); 
+        }
+    </script>
+
+</body>
+</html>
+
